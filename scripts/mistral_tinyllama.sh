@@ -17,11 +17,11 @@ OPTS+=" --val_data ${BASE_PATH}/data/dolly/valid.jsonl"
 OPTS+=" --test_data ${BASE_PATH}/data/vicuna/valid.jsonl"
 
 # training
-OPTS+=" --num_train_epochs 15"
+OPTS+=" --num_train_epochs 5"
 OPTS+=" --batch_size 4"
 OPTS+=" --val_batch_size 32"
 OPTS+=" --learning_rate 5e-4"
-OPTS+=" --max_len 320"
+OPTS+=" --max_len 512"
 OPTS+=" --pad_to_multiple_of 1"
 
 # devices
@@ -40,10 +40,11 @@ OPTS+=" --p 1.0"
 OPTS+=" --n_encoder_finetuned 22"
 OPTS+=" --hidden_loss_weights 1"
 
+# MTA
 OPTS+=" --entropy_weight True"
-OPTS+=" --student_layer_mapping 25 28"
-OPTS+=" --teacher_layer_mapping 29 32"
-OPTS+=" --split_layer_mapping 0 1 2"
+OPTS+=" --teacher_layer_mapping 8 14 20 26 32"
+OPTS+=" --student_layer_mapping 6 10 14 18 22"
+OPTS+=" --split_layer_mapping 0 1 5"
 OPTS+=" --w_span_loss 2.0"
 
 # models
@@ -65,5 +66,5 @@ OPTS+=" --use_lora True"
 OPTS+=" --grad_accum_steps 4"
 
 # ==== Gọi Python ====
-# python run_distill_llm.py ${OPTS} >> ${OUTPUT_DIR}/train.log 2>&1
-python run_distill_llm.py ${OPTS}
+python run_distill_llm.py ${OPTS} >> ${OUTPUT_DIR}/train.log 2>&1
+# python run_distill_llm.py ${OPTS}
