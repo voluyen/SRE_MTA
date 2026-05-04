@@ -41,14 +41,14 @@ OPTS+=" --hidden_loss_weights 1"
 
 # MTA
 OPTS+=" --entropy_weight True"
-OPTS+=" --student_layer_mapping 8 12 16 20 24"
-OPTS+=" --teacher_layer_mapping 4 6 8 10 12"
+OPTS+=" --teacher_layer_mapping 8 12 16 20 24"
+OPTS+=" --student_layer_mapping 4 6 8 10 12"
 OPTS+=" --split_layer_mapping 0 1 5"
 OPTS+=" --w_span_loss 2.0"
 
 
 # models
-OPTS+=" --teacher_embedding_dimension 3584"
+OPTS+=" --teacher_embedding_dimension 2048"
 OPTS+=" --output_dir ${OUTPUT_DIR}"
 OPTS+=" --teacher_model VoCuc/Qwen1.5_1.8B_SFT_Dolly"
 OPTS+=" --teacher_tokenizer VoCuc/Qwen1.5_1.8B_SFT_Dolly"
